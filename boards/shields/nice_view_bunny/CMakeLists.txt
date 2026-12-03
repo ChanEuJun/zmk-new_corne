@@ -3,6 +3,9 @@ if(CONFIG_ZMK_DISPLAY AND CONFIG_NICE_VIEW_WIDGET_STATUS)
   zephyr_library_sources(custom_status_screen.c)
   zephyr_library_sources(widgets/bolt.c)
   zephyr_library_sources(widgets/util.c)
+  if(CONFIG_NICE_VIEW_BUNNY_POWER_DEBUG)
+    zephyr_library_sources(widgets/power_debug.c)
+  endif()
 
   if(NOT CONFIG_ZMK_SPLIT OR CONFIG_ZMK_SPLIT_ROLE_CENTRAL)
     # Left half: battery, USB/Bluetooth status, profile, layer name, typing speed
