@@ -49,10 +49,6 @@ config NICE_VIEW_WIDGET_STATUS
 
 endif # !ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL
 
-config NICE_VIEW_BUNNY_POWER_DEBUG
-    bool "Log external power state (debug builds only)"
-    default n
-
 if ZMK_SPLIT && !ZMK_SPLIT_ROLE_CENTRAL
 
 config NICE_VIEW_WIDGET_STATUS
