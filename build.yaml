@@ -9,3 +9,9 @@ include:
     artifact-name: eyelash_corne_studio_left
   - board: nice_nano_v2
     shield: settings_reset
+  # TEMPORARY: left half with USB logging, to debug the blank screens
+  - board: nice_nano_v2
+    shield: eyelash_corne_left nice_view_bunny
+    snippet: zmk-usb-logging
+    cmake-args: -DCONFIG_ZMK_STUDIO=n -DCONFIG_LOG_PROCESS_THREAD_STARTUP_DELAY_MS=8000 -DCONFIG_DISPLAY_LOG_LEVEL_DBG=y -DCONFIG_ZMK_LOG_LEVEL_INF=y
+    artifact-name: eyelash_corne_left_debug
