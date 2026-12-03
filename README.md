@@ -13,7 +13,7 @@ My personal ZMK firmware config for the Eyelash Peripherals Corne (a split keybo
 | 0 BASE | default | QWERTY letters |
 | 1 NUM | hold the **middle right thumb** key | numbers on the left hand, vim arrows on H J K L |
 | 2 SYM | hold the **middle left thumb** key | coding symbols |
-| 3 SYS | hold **both** of those thumb keys | F-keys, Bluetooth, RGB, reset |
+| 3 SYS | hold **both** of those thumb keys | F-keys, Bluetooth, screens on/off, reset |
 
 Other base-layer keys: tap the key left of A for **Esc**, hold it for **Ctrl**. The knob turns the **volume** and pressing it toggles **mute**. On the base layer the joystick types the arrow keys, and pressing it in types Enter. On every other layer it moves the mouse, and pressing it in left-clicks.
 
@@ -31,10 +31,7 @@ These are on the **SYS** layer, so hold both middle thumb keys, then press:
 | V | Send keystrokes over Bluetooth |
 | Z or . | Restart that half of the keyboard |
 | C or , | Enter bootloader (to flash new firmware) |
-| **H** | **RGB lights on** |
-| **N** | **RGB lights off** |
-| ; | Next RGB effect |
-| M / / | RGB brighter / dimmer |
+| **H** | **Screens on / off** (both halves) |
 | J / K / L | Mouse left / middle / right click |
 | Tab | Unlock ZMK Studio (edit the keymap from a browser) |
 | Q W E R T, Y U I O P, Backspace | F1–F5, F6–F10, F11 (F12 is on Enter) |
@@ -43,7 +40,7 @@ Other shortcuts:
 
 - **Hold Q + S + Z for 2 seconds** to turn the keyboard fully off (useful in a bag). Press the reset button to wake it up.
 - **Press reset once** to restart. **Double-press reset** to enter the bootloader.
-- The RGB lights remember whether they were on or off, even after a restart.
+- The screens remember whether they were on or off, even after a restart. RGB lighting is disabled in the firmware.
 
 ## Screens
 
@@ -77,7 +74,7 @@ To change the art, edit `tools/make_bunny_art.py` and run `python3 tools/make_bu
 ## Files
 
 - `config/eyelash_corne.keymap`: keymap, layers and combos
-- `config/eyelash_corne.conf`: features (RGB, sleep, debounce and so on)
+- `config/eyelash_corne.conf`: features (sleep, debounce, Bluetooth range and so on)
 - `build.yaml`: which firmware files get built
 - `boards/shields/eyelash_corne`: hardware definition (leave alone)
 - `boards/shields/nice_view_bunny`: screen layout and bunny animation
