@@ -1,5 +1,9 @@
 build/
 zmk/
 modules/
-tools/
 .west/
+
+# sprite frames used as input to tools/make_bunny_art.py
+tools/frames/
+__pycache__/
+.DS_Store
