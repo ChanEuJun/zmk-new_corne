@@ -44,6 +44,8 @@ Other shortcuts:
 
 ## Screens
 
+> **Known issue:** both screens on my keyboard are currently blank because of a hardware fault. The firmware drives them correctly. See [docs/screen-hardware-issue.md](docs/screen-hardware-issue.md) for what was tested.
+
 The nice!view screens use the `nice_view_bunny` shield from this repo (`boards/shields/nice_view_bunny`):
 
 - **Left screen:** battery and charging, USB or Bluetooth status, which Bluetooth device is in use, current layer name, and a typing-speed (WPM) graph.
@@ -63,6 +65,19 @@ CONFIG_NICE_VIEW_WIDGET_INVERTED=y
 ```
 
 To change the art, edit `tools/make_bunny_art.py` and run `python3 tools/make_bunny_art.py`. To use your own drawings instead, run it with `--frames <folder>` (see the top of the script).
+
+## Checking battery
+
+With the screens out, check both halves' battery from the Mac while the keyboard is connected over Bluetooth:
+
+```
+myenv/bin/pip install pyobjc-framework-CoreBluetooth   # once
+myenv/bin/python tools/check_battery.py
+```
+
+The first time, macOS asks whether your terminal may use Bluetooth. Allow it. Add `--verbose` to see more detail.
+
+The left half always reports its own battery. The right half only shows up if the left half's firmware has `CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING=y` and `CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY=y`. Both are set in `boards/shields/eyelash_corne/eyelash_corne_left.conf`. If the right half is still missing after you flash the left half, remove the keyboard in macOS Bluetooth settings and pair it again.
 
 ## Building and flashing
 
