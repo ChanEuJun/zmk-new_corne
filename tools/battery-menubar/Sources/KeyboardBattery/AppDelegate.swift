@@ -96,7 +96,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate, UNUser
         button.toolTip = TooltipFormatter.tooltip(connection: connection, reading: reading, now: now)
     }
 
-    /// Bunny sprite (Resources/bunny.png + bunny@2x.png, a template image: alpha = ink).
+    /// Bunny icon, made from keeb.png (Resources/bunny.png + bunny@2x.png, a template image: alpha = ink).
     /// Falls back to the SF Symbol when run outside the .app bundle (e.g. `swift run`).
     private static func baseIcon() -> NSImage? {
         let img = Bundle.main.image(forResource: "bunny")?.copy() as? NSImage
